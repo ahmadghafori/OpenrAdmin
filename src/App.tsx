@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Spin } from 'antd';
 import { authStore } from './lib/auth';
@@ -9,7 +9,7 @@ import { ModelsPage } from './pages/ModelsPage';
 import { PlansPage } from './pages/PlansPage';
 import { UsersPage } from './pages/UsersPage';
 
-function Protected({ children }: { children: React.ReactNode }) {
+function Protected({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [valid, setValid] = useState(false);
   useEffect(() => {
