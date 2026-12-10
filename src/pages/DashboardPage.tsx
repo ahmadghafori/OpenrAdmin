@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Card, Col, Row, Space, Statistic, Table, Tag, Typography } from 'antd';
+import { Alert, Card, Col, Row, Statistic, Table, Tag, Typography } from 'antd';
 import { AppstoreOutlined, CheckCircleOutlined, CloudServerOutlined, RobotOutlined } from '@ant-design/icons';
 import { api, getErrorMessage } from '../lib/api';
 import type { AiModel, Plan, Provider } from '../types';
