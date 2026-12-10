@@ -13,18 +13,18 @@ export function DashboardPage() {
   const [loading,setLoading] = useState(true);
   const load = async () => {
     setLoading(true); setError('');
-    const results = await Promise.allSettled([
-      api.get<AiModel[]>('/api/admin/models/'),
-      api.get<Provider[]>('/api/admin/models/providers'),
-      api.get<Plan[]>('/api/admin/access/plans'),
-      api.get('/health')
+    const [modelResult, providerResult, planResult, healthResult] = await Promise.all([
+      api.get<AiModel[]>('/api/admin/models/').then(r => ({ ok: true as const, data: r.data })).catch(error => ({ ok: false as const, error })),
+      api.get<Provider[]>('/api/admin/models/providers').then(r => ({ ok: true as const, data: r.data })).catch(error => ({ ok: false as const, error })),
+      api.get<Plan[]>('/api/admin/access/plans').then(r => ({ ok: true as const, data: r.data })).catch(error => ({ ok: false as const, error })),
+      api.get('/health').then(() => ({ ok: true as const })).catch(error => ({ ok: false as const, error }))
     ]);
-    if(results[0].status==='fulfilled') setModels(results[0].value.data);
-    if(results[1].status==='fulfilled') setProviders(results[1].value.data);
-    if(results[2].status==='fulfilled') setPlans(results[2].value.data);
-    setHealth(results[3].status==='fulfilled'?'ok':'error');
-    const failed=results.filter(x=>x.status==='rejected');
-    if(failed.length) setError(getErrorMessage((failed[0] as PromiseRejectedResult).reason));
+    if(modelResult.ok) setModels(modelResult.data);
+    if(providerResult.ok) setProviders(providerResult.data);
+    if(planResult.ok) setPlans(planResult.data);
+    setHealth(healthResult.ok?'ok':'error');
+    const failed = [modelResult, providerResult, planResult, healthResult].find(result => !result.ok);
+    if(failed && !failed.ok) setError(getErrorMessage(failed.error));
     setLoading(false);
   };
   useEffect(()=>{void load();},[]);
