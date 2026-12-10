@@ -2,7 +2,7 @@ import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { authStore } from './auth';
 import type { AuthResponse } from '../types';
 
-const baseURL = (import.meta.env.VITE_API_BASE_URL || 'http://api.openr.ir').replace(/\/+$/, '');
+const baseURL = (import.meta.env.VITE_API_BASE_URL || 'https://api.openr.ir').replace(/\/+$/, '');
 export const api = axios.create({ baseURL, timeout: 30000, headers: { 'Content-Type': 'application/json' } });
 let refreshPromise: Promise<string | null> | null = null;
 
