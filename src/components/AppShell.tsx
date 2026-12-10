@@ -20,7 +20,7 @@ export function AppShell() {
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [user, setUser] = useState<UserInfo | null>(null);
-  const [msg, contextHolder] = message.useMessage();
+  const [, contextHolder] = message.useMessage();
   useEffect(() => { api.get<UserInfo>('/api/auth/me').then(r => setUser(r.data)).catch(() => setUser(null)); }, []);
   const logout = async () => {
     try { await api.post('/api/auth/logout'); } catch { /* local session is still cleared */ }
