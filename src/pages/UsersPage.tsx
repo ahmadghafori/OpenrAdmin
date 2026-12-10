@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { App, Button, Card, Input, Select, Space, Switch, Table, Tag, Typography } from 'antd';
-import { SearchOutlined, ReloadOutlined } from '@ant-design/icons';
+import { SearchOutlined } from '@ant-design/icons';
 import { api, getErrorMessage } from '../lib/api';
 import type { AiModel, Plan } from '../types';
 
