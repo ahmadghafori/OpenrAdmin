@@ -82,7 +82,6 @@ export function UsersPage() {
       await api.put(`/api/admin/access/users/${selectedUser.userId}/plan`, { planId });
       message.success('پلن کاربر تغییر کرد.');
       await searchUsers();
-      const refreshed = users.find(x => x.userId === selectedUser.userId);
       await loadUser({ ...selectedUser, currentPlanId: planId, currentPlanName: plans.find(x => x.id === planId)?.name || null });
     } catch (e) {
       message.error(getErrorMessage(e));
